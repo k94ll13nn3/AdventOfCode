@@ -1,20 +1,18 @@
 namespace AdventOfCode.Days;
 
-internal sealed class Day1 : Day
+internal sealed class Day1() : Day("1", "Dusty Shed")
 {
-    public Day1() : base("1")
-    {
-    }
-
-    public override string Title => "Dusty Shed";
-
     public override string ProcessFirst()
     {
-        return $"{0}";
+        int result = Lines.Select(int.Parse).GroupBy(id => id).OrderByDescending(g => g.Count()).Take(3).Aggregate(1, (a, b) => a * b.Key);
+
+        return $"{result}";
     }
 
     public override string ProcessSecond()
     {
-        return $"{0}";
+        int result = Lines.Select(int.Parse).GroupBy(id => id).OrderBy(g => g.Count()).Take(3).Aggregate(1, (a, b) => a * b.Key);
+
+        return $"{result}";
     }
 }

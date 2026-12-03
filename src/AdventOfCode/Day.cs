@@ -1,11 +1,10 @@
 namespace AdventOfCode;
 
-internal abstract class Day(string dayNumber)
+internal abstract class Day(string dayNumber, string title)
 {
-    public abstract string Title { get; }
+    public string Title { get; } = title;
 
     public string Number { get; } = dayNumber;
-
     public string Content { get; } = File.ReadAllText($"Inputs/Input{dayNumber}.txt").Trim();
 
     public IEnumerable<string> Lines { get; } = File.ReadAllLines($"Inputs/Input{dayNumber}.txt");
